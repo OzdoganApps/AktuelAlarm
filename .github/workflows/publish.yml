@@ -1,0 +1,92 @@
+# Günde iki kez marketlerin aktüel ve indirimlerini toplar, uygulamanın indirdiği feed.json'u
+# gizlilik sayfasıyla birlikte GitHub Pages'e yayınlar:
+#   https://ozdoganapps.github.io/AktuelAlarm/feed.json
+# Depo ayarı: Settings → Pages → Source: "GitHub Actions".
+name: Günlük veri
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # 05:30 Türkiye
+    - cron: '30 10 * * *' # 13:30 Türkiye
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: scraper
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: scraper/package-lock.json
+
+      - run: npm ci
+
+      - run: node --test
+
+      # Önceki çalıştırmanın verisi: işlenmiş PDF kataloglarını yeniden indirmemek ve bozulan
+      # bir kaynağın son sağlam verisini kullanabilmek için.
+      - name: Önceki veriyi geri yükle
+        uses: actions/cache/restore@v4
+        with:
+          path: scraper/data/aktuel.json
+          key: scraper-data-${{ github.run_id }}
+          restore-keys: scraper-data-
+
+      - name: Marketleri tara
+        run: node scrape.mjs --allow-partial
+
+      - name: Veriyi sakla
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scraper/data/aktuel.json
+          key: scraper-data-${{ github.run_id }}
+
+      - name: Kaynak durumu
+        if: always()
+        run: |
+          node -e '
+            const f = require("./data/feed.json");
+            for (const [m, s] of Object.entries(f.sources)) {
+              const line = `${m}: ${s.ok ? "tamam" : "SORUNLU"} (${s.count ?? 0} ürün)${s.error ? " — " + s.error : ""}`;
+              console.log(s.ok ? line : `::warning::${line}`);
+            }
+            console.log(`Toplam ${f.products.length} geçerli ürün`);
+          '
+
+      - name: Site klasörünü hazırla
+        working-directory: .
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          cp scraper/data/feed.json _site/feed.json
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

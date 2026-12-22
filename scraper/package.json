@@ -1,0 +1,14 @@
+{
+  "name": "aktuel-alarm-scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aktüel Alarmı için market aktüel ürünlerini toplayan veri denemesi",
+  "scripts": {
+    "scrape": "node scrape.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  }
+}

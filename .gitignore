@@ -1,0 +1,8 @@
+# Bu depo (AktuelAlarm) herkese açık: yalnızca toplayıcı, iş akışı ve site sayfaları.
+# Uygulama kodu ayrı (gizli) bir depoda tutulur.
+app/
+node_modules/
+scraper/data/
+_site/
+*.log
+.DS_Store
