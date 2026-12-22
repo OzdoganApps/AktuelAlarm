@@ -34,7 +34,7 @@ ALARMINI KUR
 • Yeni gelen fırsatlar listende "Yeni" diye işaretlenir.
 
 TÜM FIRSATLARDA ARA
-• BİM, ŞOK, Migros, Hakmar ve Bizim Toptan'ın güncel aktüel ve indirimlerinde tek yerden ara.
+• BİM, ŞOK, Hakmar ve Bizim Toptan'ın güncel aktüel ve indirimlerinde tek yerden ara.
 • Eski ve yeni fiyatı, indirim oranını gör; beğendiğin fırsatı arkadaşınla paylaş.
 
 GİZLİLİĞİNE SAYGILI

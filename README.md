@@ -10,8 +10,9 @@ girince bildirim gelir. İki parçadan oluşur:
 
 ## Kaynaklar
 
-BİM (aktüel sayfası), Migros (indirimli ürünler), Bizim Toptan (kampanya sayfaları), ŞOK ve Hakmar
-(resmi PDF kataloglar). A101, CarrefourSA ve Metro botlara kapalı; korumaları aşılmaz.
+BİM (aktüel sayfası), Bizim Toptan (kampanya sayfaları), ŞOK ve Hakmar (resmi PDF kataloglar).
+A101, CarrefourSA ve Metro botlara kapalı; Migros da veri merkezi trafiğini (GitHub Actions) 403 ile
+reddettiği için kapalı. Korumalar aşılmaz.
 Yalnızca ürün bilgisi (ad, fiyat, tarih) alınır; katalog görselleri ve market logoları kullanılmaz.
 
 ## Çalıştırma

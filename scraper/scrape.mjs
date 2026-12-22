@@ -2,7 +2,7 @@
 //   node scrape.mjs                          → tüm kaynakları çekip data/aktuel.json ve data/feed.json yazar
 //   node scrape.mjs airfryer "çay makinesi"  → ayrıca bu kelimelerle eşleşen ürünleri gösterir
 //   node scrape.mjs --offline airfryer       → siteye gitmeden mevcut data/aktuel.json'da arar
-//   node scrape.mjs --quick                  → deneme için Migros'tan yalnızca 3 sayfa çeker
+//   node scrape.mjs --quick                  → deneme için Migros'tan yalnızca 3 sayfa çeker (Migros açıksa)
 //   node scrape.mjs --allow-partial          → bir kaynak bozulsa da başarıyla biter (günlük otomatik çalışma)
 //
 // Çıkış kodu: 0 başarı, 1 bir kaynak alınamadı (son sağlam verisi kullanıldı), 2 veri yayınlanamayacak kadar az.
@@ -36,7 +36,9 @@ const previous = previousData.products ?? [];
 
 const SOURCES = [
   { market: 'BİM', run: () => scrapeBim({ log }) },
-  { market: 'Migros', run: () => scrapeMigros({ log, maxPages: quick ? 3 : Infinity }) },
+  // Migros kapalı (2026-12-22): site, GitHub Actions gibi veri merkezlerinden gelen istekleri 403 ile
+  // reddediyor; bu engel aşılmaz. Ayrıştırıcı ve testleri duruyor; açmak için bu satırı geri al.
+  // { market: 'Migros', run: () => scrapeMigros({ log, maxPages: quick ? 3 : Infinity }) },
   { market: 'Bizim Toptan', run: () => scrapeBizim({ log }) },
   { market: 'ŞOK', run: () => scrapeSok({ previous, log }) },
   { market: 'Hakmar', run: () => scrapeHakmar({ previous, log }) },
